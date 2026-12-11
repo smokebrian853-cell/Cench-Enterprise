@@ -43,18 +43,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const navLinks = nav ? Array.from(nav.querySelectorAll('a[href^="#"]')) : [];
-  const allAnchorLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Highlight active page link in navigation
+  if (nav) {
+    const rawPath = window.location.pathname.split('/').pop() || 'index.html';
+    const currentPage = rawPath === '' ? 'index.html' : rawPath;
+    const navAnchors = Array.from(nav.querySelectorAll('a'));
+
+    navAnchors.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href) return;
+      const linkPage = href.split('#')[0] || 'index.html';
+      const isMatch = linkPage === currentPage;
+
+      link.classList.toggle('active', isMatch);
+      if (isMatch) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  // Smooth scrolling for same-page hash links
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const getHeaderOffset = () => {
     if (header instanceof HTMLElement) {
-      return header.getBoundingClientRect().height + 12;
+      return header.getBoundingClientRect().height + 16;
     }
-    return 76;
+    return 84;
   };
 
-  allAnchorLinks.forEach((link) => {
+  const hashLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
+  hashLinks.forEach((link) => {
     link.addEventListener('click', (event) => {
       const href = link.getAttribute('href');
       if (!href || !href.startsWith('#')) return;
@@ -91,67 +113,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const sections = navLinks
-    .map((link) => {
-      const href = link.getAttribute('href');
-      if (!href || !href.startsWith('#') || href.length === 1) return null;
-      const el = document.querySelector(href);
-      return el instanceof HTMLElement ? { id: href.slice(1), el, link } : null;
-    })
-    .filter(Boolean);
-
-  const setActiveNavLink = (activeId) => {
-    sections.forEach((item) => {
-      const isActive = item.id === activeId;
-      item.link.classList.toggle('active', isActive);
-      if (isActive) {
-        item.link.setAttribute('aria-current', 'true');
-      } else {
-        item.link.removeAttribute('aria-current');
-      }
-    });
-  };
-
-  const updateActiveSectionOnScroll = () => {
-    if (!sections.length) return;
-
-    const scrollPosition = window.scrollY + getHeaderOffset() + 40;
-    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-
-    if (nearBottom) {
-      setActiveNavLink(sections[sections.length - 1].id);
-      return;
-    }
-
-    let currentId = sections[0].id;
-    for (const item of sections) {
-      if (item.el.offsetTop <= scrollPosition) {
-        currentId = item.id;
-      }
-    }
-    setActiveNavLink(currentId);
-  };
-
-  window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
-  updateActiveSectionOnScroll();
-
+  // Subtle scroll reveal animations
   const revealTargets = Array.from(
     document.querySelectorAll(
-      'main > section, .service-card, .project-card, .lab-card'
+      '.overview-card, .service-card, .project-card, .showcase-item, .lab-card, .portrait-card, .contact-card, .approach-banner'
     )
   );
 
   if (revealTargets.length) {
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      revealTargets.forEach((el) => {
-        el.classList.add('is-visible');
-      });
+      revealTargets.forEach((el) => el.classList.add('is-visible'));
     } else {
       revealTargets.forEach((el, index) => {
         el.classList.add('reveal-ready');
-        if (el.classList.contains('service-card') || el.classList.contains('project-card') || el.classList.contains('lab-card')) {
-          el.style.transitionDelay = `${Math.min((index % 4) * 70, 210)}ms`;
-        }
+        el.style.transitionDelay = `${Math.min((index % 4) * 65, 195)}ms`;
       });
 
       const observer = new IntersectionObserver(
@@ -164,8 +139,8 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         },
         {
-          threshold: 0.12,
-          rootMargin: '0px 0px -40px 0px'
+          threshold: 0.1,
+          rootMargin: '0px 0px -30px 0px'
         }
       );
 
@@ -173,21 +148,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const contactLink = document.querySelector('#contact a[href^="mailto:"]');
-  if (contactLink instanceof HTMLAnchorElement) {
-    contactLink.addEventListener('click', (event) => {
-      const rawHref = (contactLink.getAttribute('href') || '').trim();
-      const address = rawHref.replace(/^mailto:/i, '').split('?')[0].trim();
-      if (!address) {
-        event.preventDefault();
-        const noteEl = document.querySelector('#contact .contact-note');
-        if (noteEl instanceof HTMLElement) {
-          noteEl.classList.add('highlight-note');
-          window.setTimeout(() => {
-            noteEl.classList.remove('highlight-note');
-          }, 1200);
+  // Copy buttons on contact.html
+  const copyButtons = Array.from(document.querySelectorAll('.copy-btn[data-copy]'));
+  copyButtons.forEach((button) => {
+    if (!(button instanceof HTMLButtonElement)) return;
+    const originalText = button.textContent || 'Copy';
+
+    button.addEventListener('click', async () => {
+      const value = button.getAttribute('data-copy');
+      if (!value) return;
+
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = value;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
         }
+
+        button.textContent = 'Copied!';
+        window.setTimeout(() => {
+          button.textContent = originalText;
+        }, 1800);
+      } catch {
+        button.textContent = value;
+        window.setTimeout(() => {
+          button.textContent = originalText;
+        }, 2500);
       }
     });
-  }
+  });
 });
