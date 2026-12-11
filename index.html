@@ -1,882 +1,268 @@
-:root {
-  --bg: #10120f;
-  --surface: #171a16;
-  --surface-elevated: #1d211c;
-  --border: #282d25;
-  --border-strong: #363d32;
-  --text: #f3f5f2;
-  --muted: #9ba398;
-  --lime: #b8ff3b;
-  --lime-hover: #c5ff5e;
-  --lime-dark: #9ae022;
-  --lime-dim: rgba(184, 255, 59, 0.11);
-  --lime-border: rgba(184, 255, 59, 0.34);
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 24px;
-  --max-width: 1180px;
-  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
-
-body {
-  position: relative;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 85% 6%, rgba(184, 255, 59, 0.065) 0%, transparent 40%),
-    radial-gradient(circle at 10% 42%, rgba(184, 255, 59, 0.03) 0%, transparent 45%);
-  color: var(--text);
-  overflow-x: hidden;
-}
-
-::selection {
-  background: var(--lime);
-  color: var(--bg);
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 3px;
-}
-
-.lime {
-  color: var(--lime);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--lime);
-  background: var(--lime-dim);
-  border: 1px solid var(--lime-border);
-  padding: 0.32rem 0.8rem;
-  border-radius: 999px;
-  margin-bottom: 0.95rem;
-}
-
-/* Header & Navigation */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.05rem 5%;
-  background: rgba(16, 18, 15, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-weight: 800;
-  font-size: 1.2rem;
-  letter-spacing: 0.05em;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: var(--lime);
-  color: var(--bg);
-  border-radius: 9px;
-  font-weight: 900;
-  font-size: 1rem;
-  box-shadow: 0 4px 16px rgba(184, 255, 59, 0.22);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.nav a:not(.nav-cta) {
-  position: relative;
-  color: var(--muted);
-  transition: color var(--transition);
-}
-
-.nav a:not(.nav-cta)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -5px;
-  width: 0;
-  height: 2px;
-  background: var(--lime);
-  border-radius: 2px;
-  transition: width var(--transition);
-}
-
-.nav a:not(.nav-cta):hover {
-  color: var(--text);
-}
-
-.nav a:not(.nav-cta):hover::after {
-  width: 100%;
-}
-
-.nav-cta {
-  padding: 0.58rem 1.25rem;
-  background: var(--lime);
-  color: var(--bg);
-  font-weight: 700;
-  border-radius: 999px;
-  box-shadow: 0 0 18px rgba(184, 255, 59, 0.16);
-  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
-}
-
-.nav-cta:hover {
-  background: var(--lime-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(184, 255, 59, 0.28);
-}
-
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.menu-toggle span {
-  width: 100%;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  transition: transform var(--transition), opacity var(--transition);
-}
-
-/* Buttons */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.88rem 1.7rem;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
-}
-
-.button:hover {
-  transform: translateY(-2px);
-}
-
-.button-primary {
-  background: var(--lime);
-  color: var(--bg);
-  box-shadow: 0 8px 24px rgba(184, 255, 59, 0.2);
-}
-
-.button-primary:hover {
-  background: var(--lime-hover);
-  box-shadow: 0 12px 30px rgba(184, 255, 59, 0.3);
-}
-
-.button-outline {
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
-}
-
-.button-outline:hover {
-  border-color: var(--lime-border);
-  background: var(--surface-elevated);
-  color: var(--lime);
-}
-
-/* Sections */
-.section {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 5.75rem 5%;
-  scroll-margin-top: 76px;
-}
-
-.section-heading {
-  max-width: 640px;
-  margin-bottom: 3rem;
-}
-
-.section-heading h2 {
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.14;
-  margin-bottom: 0.75rem;
-}
-
-/* Hero */
-.hero {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 4.75rem 5% 5.75rem;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: 3.75rem;
-  scroll-margin-top: 80px;
-}
-
-.hero h1 {
-  font-size: clamp(2.65rem, 5.5vw, 4.3rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.06;
-  margin-bottom: 1.25rem;
-}
-
-.hero-copy {
-  color: var(--muted);
-  font-size: 1.1rem;
-  line-height: 1.68;
-  max-width: 520px;
-  margin-bottom: 2rem;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.hero-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--border);
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 12px var(--lime);
-  animation: pulseDot 2.4s infinite ease-in-out;
-}
-
-.hero-visual {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0.75rem;
-}
-
-.hero-frame {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 380px;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-}
-
-.hero-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(16, 18, 15, 0.68) 100%);
-  pointer-events: none;
-}
-
-.hero-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-visual:hover .hero-frame img {
-  transform: scale(1.03);
-}
-
-.hero-tag {
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  background: rgba(23, 26, 22, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-strong);
-  padding: 0.7rem 1.3rem;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-}
-
-.hero-orbit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.orbit-one {
-  width: 430px;
-  height: 430px;
-  border: 1px dashed rgba(184, 255, 59, 0.24);
-  animation: spinOrbit 36s linear infinite;
-}
-
-.orbit-two {
-  width: 495px;
-  height: 495px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  animation: spinOrbitReverse 48s linear infinite;
-}
-
-/* Intro */
-.intro {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(23, 26, 22, 0.32) 0%, rgba(16, 18, 15, 0) 100%);
-}
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: start;
-}
-
-.intro-lead {
-  font-size: 1.3rem;
-  font-weight: 600;
-  line-height: 1.52;
-  letter-spacing: -0.015em;
-}
-
-/* Services */
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-}
-
-.service-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2.05rem 1.85rem;
-  overflow: hidden;
-  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
-}
-
-.service-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--lime), transparent);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-
-.service-card:hover {
-  border-color: var(--lime-border);
-  transform: translateY(-5px);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
-}
-
-.service-card:hover::before {
-  opacity: 1;
-}
-
-.service-number {
-  position: absolute;
-  top: 1.65rem;
-  right: 1.65rem;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  transition: color var(--transition);
-}
-
-.service-card:hover .service-number {
-  color: var(--lime);
-}
-
-.service-icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
-  background: var(--lime-dim);
-  border: 1px solid var(--lime-border);
-  font-size: 1.35rem;
-  color: var(--lime);
-  margin-bottom: 1.2rem;
-}
-
-.service-card h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  margin-bottom: 0.6rem;
-}
-
-.service-card p {
-  color: var(--muted);
-  font-size: 0.94rem;
-  margin-bottom: 1.35rem;
-}
-
-.service-card ul {
-  list-style: none;
-  margin-top: auto;
-  border-top: 1px solid var(--border);
-  padding-top: 1.05rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.service-card li {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.32rem 0;
-}
-
-.service-card li::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--lime);
-  flex-shrink: 0;
-}
-
-/* Portfolio */
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.75rem;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-}
-
-.project-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--lime-border);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
-}
-
-.project-card img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: #222620;
-  border-bottom: 1px solid var(--border);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-card:hover img {
-  transform: scale(1.03);
-}
-
-.project-info {
-  padding: 1.55rem;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.project-type {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--lime);
-}
-
-.project-info h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  margin: 0.45rem 0 0.5rem;
-}
-
-.project-info p {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-/* Labs */
-.labs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.75rem;
-}
-
-.lab-card {
-  position: relative;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(184, 255, 59, 0.07) 0%, transparent 55%),
-    var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2.1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-}
-
-.lab-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--lime-border);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-}
-
-.lab-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.15rem;
-}
-
-.lab-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-}
-
-.lab-symbol {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  font-size: 1.2rem;
-  color: var(--lime);
-}
-
-.lab-card h3 {
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-}
-
-.lab-card p {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin: 0.6rem 0 1.6rem;
-}
-
-.lab-status {
-  align-self: flex-start;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--lime);
-  background: var(--lime-dim);
-  border: 1px solid var(--lime-border);
-  padding: 0.32rem 0.78rem;
-  border-radius: 999px;
-}
-
-/* Founder */
-.about-founder {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  align-items: center;
-  gap: 3.75rem;
-}
-
-.founder-image {
-  position: relative;
-}
-
-.founder-image::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border-radius: calc(var(--radius) + 8px);
-  border: 1px solid var(--lime-border);
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.founder-image img {
-  width: 100%;
-  border-radius: 20px;
-  border: 1px solid var(--border-strong);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
-}
-
-.founder-copy h2 {
-  font-size: clamp(2rem, 3.6vw, 2.7rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.14;
-  margin-bottom: 1.1rem;
-}
-
-.founder-copy p {
-  font-size: 1.05rem;
-  margin-bottom: 1rem;
-}
-
-/* Contact & Footer */
-.contact {
-  text-align: center;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(184, 255, 59, 0.1) 0%, transparent 65%),
-    linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: 4.5rem 5%;
-  margin-bottom: 5.5rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-}
-
-.contact h2 {
-  font-size: clamp(2rem, 4vw, 2.9rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.14;
-  margin-bottom: 0.75rem;
-}
-
-.contact > .muted {
-  max-width: 520px;
-  margin: 0 auto;
-}
-
-.contact .button {
-  margin: 1.85rem 0 1.1rem;
-}
-
-.contact-note {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.footer {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  padding: 3.25rem 5%;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.copyright {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-/* Animations */
-@keyframes pulseDot {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(1.25);
-  }
-}
-
-@keyframes spinOrbit {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-@keyframes spinOrbitReverse {
-  from {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-  .hero,
-  .intro-grid,
-  .about-founder {
-    grid-template-columns: 1fr;
-    gap: 2.75rem;
-  }
-
-  .hero {
-    padding-top: 3.5rem;
-  }
-
-  .hero-visual,
-  .founder-image {
-    max-width: 400px;
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  .orbit-one {
-    width: 330px;
-    height: 330px;
-  }
-
-  .orbit-two {
-    width: 380px;
-    height: 380px;
-  }
-}
-
-@media (max-width: 860px) {
-  .menu-toggle {
-    display: flex;
-  }
-
-  .nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border-strong);
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
-    padding: 1.5rem 5%;
-    gap: 1.2rem;
-    display: none;
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
-  }
-
-  .nav.open {
-    display: flex;
-  }
-
-  .nav a:not(.nav-cta) {
-    padding: 0.35rem 0;
-  }
-
-  .nav a:not(.nav-cta)::after {
-    display: none;
-  }
-
-  .section {
-    padding: 4.5rem 5%;
-  }
-
-  .contact {
-    margin-left: 5%;
-    margin-right: 5%;
-    padding: 3.5rem 5%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cench Enterprise helps businesses build a stronger digital presence through web development, creative design, automation and digital growth.">
+  <meta name="theme-color" content="#10120f">
+  <title>Cench Enterprise | Build Better. Reach Further.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <span class="brand-mark">C</span>
+      <span>CENCH<span class="lime">.</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#work">Our Work</a>
+      <a href="#labs">Cench Labs</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Let's Talk</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">DIGITAL SOLUTIONS • CREATIVE THINKING</p>
+        <h1>Your Business.<br>Our <span class="lime">Priority.</span></h1>
+        <p class="hero-copy">
+          We help businesses build a stronger online presence,
+          connect with customers and work smarter through digital solutions.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#services">Explore Our Services</a>
+          <a class="button button-outline" href="#work">View Our Work</a>
+        </div>
+        <div class="hero-note">
+          <span class="status-dot"></span>
+          BUILD BETTER. REACH FURTHER.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img src="images/portrait-durag.jpg" alt="Cench Enterprise brand portrait">
+        </div>
+        <div class="hero-tag">
+          <span class="lime">CENCH</span>
+          <span>CREATIVE. DIGITAL. PRACTICAL.</span>
+        </div>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="intro section" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">WHO WE ARE</p>
+        <h2>Ideas into <span class="lime">digital impact.</span></h2>
+      </div>
+      <div class="intro-grid">
+        <p class="intro-lead">
+          Cench Enterprise is a digital-solutions brand focused on helping
+          businesses present themselves professionally and make better use
+          of technology.
+        </p>
+        <p class="muted">
+          From websites and visual content to practical business workflows,
+          we bring creative thinking and useful digital tools together.
+          Our focus is simple: understand the business, identify the need
+          and build a solution that makes sense.
+        </p>
+      </div>
+    </section>
+
+    <section class="services section" id="services">
+      <div class="section-heading">
+        <p class="eyebrow">WHAT WE DO</p>
+        <h2>Four ways to move <span class="lime">forward.</span></h2>
+        <p class="muted">Practical digital support for businesses at different stages.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card">
+          <span class="service-number">01</span>
+          <div class="service-icon">⌘</div>
+          <h3>Digital Development</h3>
+          <p>Professional digital experiences that help customers find and understand your business.</p>
+          <ul>
+            <li>Business websites</li>
+            <li>Landing pages</li>
+            <li>Digital catalogues</li>
+            <li>Booking and enquiry systems</li>
+            <li>Website maintenance</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <span class="service-number">02</span>
+          <div class="service-icon">✳</div>
+          <h3>Creative Studio</h3>
+          <p>Visual communication that gives your brand a consistent and professional identity.</p>
+          <ul>
+            <li>Logo and brand design</li>
+            <li>Posters and flyers</li>
+            <li>Menus and business profiles</li>
+            <li>Social media graphics</li>
+            <li>Promotional video edits</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <span class="service-number">03</span>
+          <div class="service-icon">↗</div>
+          <h3>Business Automation</h3>
+          <p>Simple digital workflows that help reduce repetitive administration.</p>
+          <ul>
+            <li>Customer and lead tracking</li>
+            <li>Enquiry workflows</li>
+            <li>Booking trackers</li>
+            <li>Quotation and invoice trackers</li>
+            <li>Business dashboards</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <span class="service-number">04</span>
+          <div class="service-icon">◎</div>
+          <h3>Digital Growth</h3>
+          <p>Support that helps businesses improve their online visibility and communication.</p>
+          <ul>
+            <li>Google Business Profile support</li>
+            <li>Social media content planning</li>
+            <li>SEO basics</li>
+            <li>Product promotion</li>
+            <li>Campaign support</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="portfolio section" id="work">
+      <div class="section-heading">
+        <p class="eyebrow">SELECTED CONCEPTS</p>
+        <h2>Digital work. <span class="lime">Real possibilities.</span></h2>
+        <p class="muted">Illustrative portfolio concepts created to demonstrate possible business solutions. These are not client projects.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <article class="project-card">
+          <img src="images/salon-demo.jpg" alt="Salon website design concept">
+          <div class="project-info">
+            <span class="project-type">CREATIVE • WEBSITE</span>
+            <h3>Salon & Beauty</h3>
+            <p>A digital storefront concept for services, appointments and brand presentation.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="images/property-demo%20(1).jpg" alt="Property agency website design concept">
+          <div class="project-info">
+            <span class="project-type">PROPERTY • WEBSITE</span>
+            <h3>Property Agency</h3>
+            <p>A property showcase concept for listings and customer enquiries.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="images/sacco-info-demo.jpg" alt="Cooperative information portal concept">
+          <div class="project-info">
+            <span class="project-type">CO-OPERATIVE • INFORMATION</span>
+            <h3>SACCO Information Portal</h3>
+            <p>A concept for presenting member information, notices and contact details.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="images/school-demo.jpg" alt="School website design concept">
+          <div class="project-info">
+            <span class="project-type">EDUCATION • WEBSITE</span>
+            <h3>School Website</h3>
+            <p>A school information concept for programmes, announcements and enquiries.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="labs section" id="labs">
+      <div class="section-heading">
+        <p class="eyebrow">EXPERIMENTS & IN-HOUSE PROJECTS</p>
+        <h2>Welcome to <span class="lime">Cench Labs.</span></h2>
+        <p class="muted">A space for exploring practical tools and technology projects.</p>
+      </div>
+
+      <div class="labs-grid">
+        <article class="lab-card">
+          <div class="lab-top">
+            <span class="lab-label">IN-HOUSE PROJECT</span>
+            <span class="lab-symbol">⌕</span>
+          </div>
+          <h3>Lead Scraper</h3>
+          <p>A lead research tool project designed around gathering and organising business information.</p>
+          <span class="lab-status">PROJECT SHOWCASE</span>
+        </article>
+
+        <article class="lab-card">
+          <div class="lab-top">
+            <span class="lab-label">IN-HOUSE PROJECT</span>
+            <span class="lab-symbol">⌘</span>
+          </div>
+          <h3>Spook Stack</h3>
+          <p>An experimental software project exploring data tools and practical automation workflows.</p>
+          <span class="lab-status">PROJECT SHOWCASE</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-founder section">
+      <div class="founder-image">
+        <img src="images/portrait-natural.jpg" alt="Cench Enterprise brand portrait">
+      </div>
+      <div class="founder-copy">
+        <p class="eyebrow">THE THINKING BEHIND CENCH</p>
+        <h2>Built around <span class="lime">possibility.</span></h2>
+        <p>
+          We believe good digital solutions should be useful, understandable
+          and built around the needs of the business using them.
+        </p>
+        <p class="muted">
+          Cench Enterprise brings development, creativity and practical
+          technology together under one brand.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+      <h2>Let's build something <span class="lime">better.</span></h2>
+      <p class="muted">
+        Tell us what your business needs. We'll explore a practical digital solution.
+      </p>
+      <a class="button button-primary" href="mailto:">Contact Cench Enterprise</a>
+      <p class="contact-note">Contact details will be configured before the website goes live.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#home">
+      <span class="brand-mark">C</span>
+ 
+     <span>CENCH<span class="lime">.</span></span>
+    </a>
+    <p>Your Business. Our Priority.</p>
+    <p class="copyright">© <span id="year"></span> Cench Enterprise. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
